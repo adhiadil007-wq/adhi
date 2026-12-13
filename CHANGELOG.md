@@ -2,6 +2,18 @@
 
 ## Unreleased
 
+### Fixed
+
+- AMD Radeon under AMD's own Windows driver: iOS drew a black screen, and once that was fixed,
+  Liquid Glass drew purple (the Settings search bar) with white crescents under the home
+  screen's widgets. metal2vulkan now declares fragment colour outputs with 32-bit lanes and
+  rounds `half` values without the 16-bit float-control modes on that driver. Measured on a
+  Radeon RX 5600 XT (RDNA1), driver 26.11.2, iPhone 16 with iOS 27.0.1: the home screen,
+  Settings and the glass search bar draw as on other drivers, and `VPHONE_PIXEL_INTERLOCK`
+  is not needed for it. Verified with the 0.5.31 sources plus this change; the 0.5.32 build
+  with it and other AMD GPUs were not run. App icons rendered while the screen was black stay
+  wrong in iOS's icon cache until it is rebuilt.
+
 ## 0.5.32 — 2026-12-12
 
 ### Added
